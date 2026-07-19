@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الإعدادات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI';
+        }
+        body {
+            background: #F5FBF5;
+        }
+        .container {
+            width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.15);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2E7D32;
+        }
+        .setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            font-size: 20px;
+        }
+        .setting:last-child {
+            border-bottom: none;
+        }
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 15px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1B5E20;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 20px;
+            width: 100%;
+            text-align: center;
+        }
+        .btn:hover {
+            background: #1B5E20;
+        }
+        .dark-mode {
+            background: #222;
+            color: white;
+        }
+        .dark-mode .container {
+            background: #333;
+            color: white;
+        }
+        .dark-mode h1 {
+            color: #81C784;
+        }
+        .dark-mode .setting {
+            border-bottom-color: #555;
+        }
+        .dark-mode select {
+            background: #444;
+            color: white;
+            border-color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ الإعدادات</h1>
+
+        <div class="setting">
+            <span>🌙 الوضع الليلي</span>
+            <input type="checkbox" id="darkMode">
+        </div>
+
+        <div class="setting">
+            <span>🔔 الإشعارات</span>
+            <input type="checkbox" id="notifications" checked>
+        </div>
+
+        <div class="setting">
+            <span>🌐 اللغة</span>
+            <select id="language">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+
+        <button onclick="saveSettings()">💾 حفظ الإعدادات</button>
+        <a href="/dashboard" class="btn">🔙 العودة</a>
+    </div>
+
+    <script>
+        let darkMode = document.getElementById("darkMode");
+        let notifications = document.getElementById("notifications");
+        let language = document.getElementById("language");
+
+        if (localStorage.getItem("darkMode") === "true") {
+            darkMode.checked = true;
+            document.body.classList.add("dark-mode");
+        }
+
+        darkMode.onchange = function() {
+            if (darkMode.checked) {
+                document.body.classList.add("dark-mode");
+                localStorage.setItem("darkMode", "true");
+            } else {
+                document.body.classList.remove("dark-mode");
+                localStorage.setItem("darkMode", "false");
+            }
+        };
+
+        if (localStorage.getItem("notifications") === "false") {
+            notifications.checked = false;
+        }
+
+        if (localStorage.getItem("language")) {
+            language.value = localStorage.getItem("language");
+        }
+
+        function saveSettings() {
+            localStorage.setItem("darkMode", darkMode.checked);
+            localStorage.setItem("notifications", notifications.checked);
+            localStorage.setItem("language", language.value);
+            alert("✅ تم حفظ الإعدادات!");
+        }
+    </script>
+</body>
+</html>

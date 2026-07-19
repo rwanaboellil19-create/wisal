@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الإنجازات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI';
+        }
+        body {
+            background: #F5FBF5;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin: 30px;
+            color: #2E7D32;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .card {
+            width: 220px;
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,.1);
+            opacity: .3;
+            transition: .5s;
+        }
+        .card.unlocked {
+            opacity: 1;
+            border: 3px solid #2E7D32;
+        }
+        .card h2 {
+            font-size: 55px;
+        }
+        .card h3 {
+            margin: 15px 0;
+            color: #2E7D32;
+        }
+        .points-card {
+            width: 220px;
+            background: #E8F5E9;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,.1);
+            border: 2px solid #2E7D32;
+        }
+        .points-card h2 {
+            font-size: 55px;
+        }
+        .points-card h3 {
+            margin: 15px 0;
+            color: #2E7D32;
+        }
+        #points {
+            font-size: 30px;
+            color: #1B5E20;
+            font-weight: bold;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 30px;
+        }
+        .btn:hover {
+            background: #1B5E20;
+        }
+        .dark-mode {
+            background: #222;
+            color: white;
+        }
+        .dark-mode .card {
+            background: #333;
+            color: white;
+        }
+        .dark-mode .card h3 {
+            color: #81C784;
+        }
+        .dark-mode .card.unlocked {
+            border-color: #81C784;
+        }
+        .dark-mode .points-card {
+            background: #444;
+            border-color: #81C784;
+        }
+        .dark-mode .points-card h3 {
+            color: #81C784;
+        }
+        .dark-mode #points {
+            color: #81C784;
+        }
+        .dark-mode h1 {
+            color: #81C784;
+        }
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏆 الإنجازات</h1>
+    
+    <div class="container">
+        <div class="card" id="one">
+            <h2>🥇</h2>
+            <h3>أول دعاء</h3>
+            <p style="color:#888;font-size:14px;">⭐ 5 نقاط</p>
+        </div>
+        <div class="card" id="two">
+            <h2>🌱</h2>
+            <h3>المستوى الأول</h3>
+            <p style="color:#888;font-size:14px;">⭐ 10 نقاط</p>
+        </div>
+        <div class="card" id="three">
+            <h2>🌿</h2>
+            <h3>المستوى الثاني</h3>
+            <p style="color:#888;font-size:14px;">⭐ 30 نقاط</p>
+        </div>
+        <div class="card" id="four">
+            <h2>🌳</h2>
+            <h3>المستوى الثالث</h3>
+            <p style="color:#888;font-size:14px;">⭐ 60 نقاط</p>
+        </div>
+        <div class="card" id="five">
+            <h2>🤲</h2>
+            <h3>7 أيام متتالية</h3>
+            <p style="color:#888;font-size:14px;">⭐ 70 نقاط</p>
+        </div>
+        <div class="card" id="six">
+            <h2>👨‍👩‍👧</h2>
+            <h3>أول زيارة رحم</h3>
+            <p style="color:#888;font-size:14px;">⭐ 90 نقاط</p>
+        </div>
+        <div class="points-card">
+            <h2>⭐</h2>
+            <h3>نقاطك</h3>
+            <span id="points">{{ points or 0 }}</span>
+        </div>
+    </div>
+
+    <div class="center">
+        <a href="/tasks" class="btn">✅ المهام اليومية</a>
+        <a href="/dashboard" class="btn" style="background:#E8F5E9;color:#2E7D32;border:2px solid #2E7D32;margin-right:10px;">🔙 العودة</a>
+    </div>
+
+    <script>
+        let points = parseInt("{{ points or 0 }}") || 0;
+        document.getElementById("points").innerHTML = points;
+
+        if (points >= 5) document.getElementById("one").classList.add("unlocked");
+        if (points >= 10) document.getElementById("two").classList.add("unlocked");
+        if (points >= 30) document.getElementById("three").classList.add("unlocked");
+        if (points >= 60) document.getElementById("four").classList.add("unlocked");
+        if (points >= 70) document.getElementById("five").classList.add("unlocked");
+        if (points >= 90) document.getElementById("six").classList.add("unlocked");
+
+        if (localStorage.getItem("darkMode") === "true") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
+</body>
+</html>

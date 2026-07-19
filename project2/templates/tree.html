@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>شجرة البر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI';
+        }
+        body {
+            background: #F5FBF5;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.15);
+        }
+        h1 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        .tree-image img {
+            width: 300px;
+            margin: 20px 0;
+        }
+        .level {
+            font-size: 24px;
+            margin: 20px;
+            color: #2E7D32;
+            font-weight: bold;
+        }
+        .progress {
+            width: 100%;
+            height: 25px;
+            background: #ddd;
+            margin: 15px 0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .bar {
+            width: 0%;
+            height: 100%;
+            background: #4CAF50;
+            transition: width 0.5s ease;
+        }
+        .points {
+            font-size: 22px;
+            margin: 15px 0;
+        }
+        #pointsDisplay {
+            font-size: 30px;
+            color: #1B5E20;
+            font-weight: bold;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background: #1B5E20;
+        }
+        .dark-mode {
+            background: #222;
+            color: white;
+        }
+        .dark-mode .container {
+            background: #333;
+            color: white;
+        }
+        .dark-mode h1 {
+            color: #81C784;
+        }
+        .dark-mode .level {
+            color: #81C784;
+        }
+        .dark-mode #pointsDisplay {
+            color: #81C784;
+        }
+        .dark-mode .progress {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 شجرة البر</h1>
+        
+        <div class="tree-image">
+            <img src="{{ url_for('static', filename='images/tree0.png') }}" id="tree">
+        </div>
+        
+        <div class="level" id="level">🫘 البذور هي البداية</div>
+        
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+        
+        <div class="points">
+            ⭐ نقاطك: <span id="pointsDisplay">{{ points }}</span>
+        </div>
+
+        <a href="/tasks" class="btn">✅ المهام اليومية</a>
+        <a href="/dashboard" class="btn" style="background:#E8F5E9;color:#2E7D32;border:2px solid #2E7D32;margin-right:10px;">🔙 العودة</a>
+    </div>
+
+    <script>
+        let points = parseInt("{{ points }}") || 0;
+        let tree = document.getElementById("tree");
+        let level = document.getElementById("level");
+        let bar = document.getElementById("bar");
+        let pointsDisplay = document.getElementById("pointsDisplay");
+
+        pointsDisplay.innerHTML = points;
+        let progress = Math.min(points, 100);
+        bar.style.width = progress + "%";
+
+        if (points >= 200) {
+            tree.src = "{{ url_for('static', filename='images/tree5.png') }}";
+            level.innerHTML = "🌴 المستوى الخامس - شجرة مباركة";
+        } else if (points >= 100) {
+            tree.src = "{{ url_for('static', filename='images/tree4.png') }}";
+            level.innerHTML = "🌲 المستوى الرابع - شجرة مثمرة";
+        } else if (points >= 60) {
+            tree.src = "{{ url_for('static', filename='images/tree3.png') }}";
+            level.innerHTML = "🌳 المستوى الثالث - شجرة واعدة";
+        } else if (points >= 30) {
+            tree.src = "{{ url_for('static', filename='images/tree2.png') }}";
+            level.innerHTML = "🌿 المستوى الثاني - شتلة خضراء";
+        } else if (points >= 10) {
+            tree.src = "{{ url_for('static', filename='images/tree1.png') }}";
+            level.innerHTML = "🌱 المستوى الأول - برعم صغير";
+        } else {
+            tree.src = "{{ url_for('static', filename='images/tree0.png') }}";
+            level.innerHTML = "🫘 البذور هي البداية";
+        }
+
+        if (localStorage.getItem("darkMode") === "true") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
+</body>
+</html>

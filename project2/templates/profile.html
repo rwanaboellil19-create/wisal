@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}الملف الشخصي | وِصَال{% endblock %}
+
+{% block style %}
+<style>
+.profile {
+    width:650px;
+    margin:40px auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    text-align:center;
+}
+.profile img {
+    width:140px;
+    border-radius:50%;
+    margin-bottom:20px;
+}
+.profile .info {
+    margin:15px 0;
+    font-size:20px;
+    color:#333;
+}
+.profile .info strong {
+    color:#2E7D32;
+}
+.profile .points {
+    font-size:28px;
+    color:#2E7D32;
+    font-weight:bold;
+    margin-top:20px;
+    padding:15px;
+    background:#E8F5E9;
+    border-radius:10px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile">
+    <img src="{{ url_for('static', filename='images/user.webp') }}" alt="صورة المستخدم">
+    
+    <div class="info">
+        <strong>👤 الاسم:</strong> {{ username }}
+    </div>
+    
+    <div class="info">
+        <strong>📧 البريد الإلكتروني:</strong> {{ email }}
+    </div>
+    
+    <div class="points">
+        ⭐ نقاط البر: {{ points }}
+    </div>
+    
+    <div style="margin-top:20px;">
+        <a href="/dashboard" style="color:#2E7D32;text-decoration:none;font-size:18px;">
+            🔙 العودة للوحة التحكم
+        </a>
+    </div>
+</div>
+{% endblock %}

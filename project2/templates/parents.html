@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيانات الوالدين | وِصَال</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #F5FBF5;
+        }
+        h1 {
+            text-align: center;
+            color: #2E7D32;
+            margin: 30px;
+        }
+        .container {
+            width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.15);
+        }
+        label {
+            display: block;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #2E7D32;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1B5E20;
+        }
+        .btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2E7D32;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .btn:hover {
+            text-decoration: underline;
+        }
+        .dark-mode {
+            background: #222;
+            color: white;
+        }
+        .dark-mode .container {
+            background: #333;
+            color: white;
+        }
+        .dark-mode h1 {
+            color: #81C784;
+        }
+        .dark-mode label {
+            color: white;
+        }
+        .dark-mode input, .dark-mode select {
+            background: #444;
+            color: white;
+            border-color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>👨‍👩‍👧 بيانات الوالدين</h1>
+    <div class="container">
+        <form action="/save_parents" method="POST">
+            <label>اسم الأب</label>
+            <input type="text" id="father" name="father" value="{{ parents['father_name'] if parents else '' }}">
+
+            <label>حالة الأب</label>
+            <select id="fatherStatus" name="fatherStatus">
+                <option value="على قيد الحياة" {% if parents and parents['father_status'] == 'على قيد الحياة' %}selected{% endif %}>على قيد الحياة</option>
+                <option value="متوفى" {% if parents and parents['father_status'] == 'متوفى' %}selected{% endif %}>متوفى</option>
+            </select>
+
+            <label>اسم الأم</label>
+            <input type="text" id="mother" name="mother" value="{{ parents['mother_name'] if parents else '' }}">
+
+            <label>حالة الأم</label>
+            <select id="motherStatus" name="motherStatus">
+                <option value="على قيد الحياة" {% if parents and parents['mother_status'] == 'على قيد الحياة' %}selected{% endif %}>على قيد الحياة</option>
+                <option value="متوفاة" {% if parents and parents['mother_status'] == 'متوفاة' %}selected{% endif %}>متوفاة</option>
+            </select>
+
+            <button type="submit">💾 حفظ البيانات</button>
+        </form>
+        <a href="/dashboard" class="btn">🔙 العودة للوحة التحكم</a>
+    </div>
+
+    <script>
+        if (localStorage.getItem("darkMode") === "true") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
+</body>
+</html>

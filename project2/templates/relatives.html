@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الأقارب | وِصَال</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI';
+        }
+        body {
+            background: #F7FBF7;
+        }
+        .container {
+            width: 750px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #1B5E20;
+        }
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #E8F5E9;
+        }
+        .btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2E7D32;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .btn:hover {
+            text-decoration: underline;
+        }
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+        }
+        .dark-mode {
+            background: #222;
+            color: white;
+        }
+        .dark-mode .container {
+            background: #333;
+            color: white;
+        }
+        .dark-mode h1 {
+            color: #81C784;
+        }
+        .dark-mode input, .dark-mode select {
+            background: #444;
+            color: white;
+            border-color: #666;
+        }
+        .dark-mode th {
+            background: #444;
+            color: #81C784;
+        }
+        .dark-mode td {
+            border-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍👩‍👧‍👦 الأقارب</h1>
+        
+        <form action="/save_relative" method="POST">
+            <input type="text" name="name" placeholder="اسم القريب" required>
+            <select name="relation" required>
+                <option value="">اختر صلة القرابة</option>
+                <option value="العم">العم</option>
+                <option value="العمة">العمة</option>
+                <option value="الخال">الخال</option>
+                <option value="الخالة">الخالة</option>
+                <option value="الجد">الجد</option>
+                <option value="الجدة">الجدة</option>
+                <option value="الأخ">الأخ</option>
+                <option value="الأخت">الأخت</option>
+            </select>
+            <input type="date" name="date">
+            <button type="submit">➕ إضافة قريب</button>
+        </form>
+
+        <h2 style="margin-top:30px;color:#2E7D32;">📋 قائمة الأقارب</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>صلة القرابة</th>
+                    <th>آخر زيارة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if relatives %}
+                    {% for relative in relatives %}
+                    <tr>
+                        <td>{{ relative['name'] }}</td>
+                        <td>{{ relative['relation'] }}</td>
+                        <td>{{ relative['last_visit'] or 'غير محدد' }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="empty">⚠️ لا يوجد أقارب مسجلين</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+        
+        <a href="/dashboard" class="btn">🔙 العودة للوحة التحكم</a>
+    </div>
+
+    <script>
+        if (localStorage.getItem("darkMode") === "true") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
+</body>
+</html>

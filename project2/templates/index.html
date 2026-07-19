@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وِصَال</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            direction: rtl;
+            background: #F7FBF6;
+        }
+        #Navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background: #2E7D32;
+            padding: 20px;
+        }
+        #Navbar button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: white;
+            color: #2E7D32;
+            font-size: 16px;
+            transition: .4s;
+        }
+        #Navbar button:hover {
+            background: #C8E6C9;
+            transform: scale(1.05);
+        }
+        #Hero {
+            text-align: center;
+            padding: 50px;
+        }
+        #Hero h1 {
+            color: #2E7D32;
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        #Hero p {
+            color: #555;
+            font-size: 23px;
+            margin-bottom: 30px;
+        }
+        #Hero button {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            background: #43A047;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: .4s;
+        }
+        #Hero button:hover {
+            background: #2E7D32;
+            transform: scale(1.08);
+        }
+        #Logo {
+            text-align: center;
+            margin-top: 30px;
+        }
+        #Logo img {
+            width: 350px;
+        }
+        #Features {
+            width: 90%;
+            margin: 50px auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .card {
+            width: 230px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0px 5px 15px rgba(0,0,0,.15);
+            transition: .4s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .card h2 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .card p {
+            font-size: 20px;
+            color: #444;
+        }
+        .dark-mode {
+            background: #222;
+            color: white;
+        }
+        .dark-mode .card {
+            background: #333;
+            color: white;
+        }
+        .dark-mode .card p {
+            color: #ccc;
+        }
+        .dark-mode #Hero h1 {
+            color: #81C784;
+        }
+        .dark-mode #Hero p {
+            color: #aaa;
+        }
+        .dark-mode #Navbar {
+            background: #111;
+        }
+        .dark-mode #Features .card {
+            background: #333;
+        }
+    </style>
+</head>
+<body>
+    <nav id="Navbar">
+        <button>الرئيسية</button>
+        <button>عن وِصَال</button>
+        <button>تسجيل الدخول</button>
+        <button>إنشاء حساب</button>
+    </nav>
+    <section id="Hero">
+        <h1>وِصَال 🌿</h1>
+        <p>لِبِرِّ الوالدين وصِلَةِ الرَّحِم</p>
+        <button id="startBtn">ابدأ الآن</button>
+    </section>
+    <div id="Logo">
+        <img src="{{ url_for('static', filename='images/wisal.png') }}" alt="وِصَال">
+    </div>
+    <section id="Features">
+        <div class="card">
+            <h2>🌳</h2>
+            <p>شجرة البر</p>
+        </div>
+        <div class="card">
+            <h2>🤲</h2>
+            <p>تذكير بالأعمال</p>
+        </div>
+        <div class="card">
+            <h2>👨‍👩‍👧</h2>
+            <p>صلة الرحم</p>
+        </div>
+        <div class="card">
+            <h2>📖</h2>
+            <p>أحاديث وآيات</p>
+        </div>
+    </section>
+
+    <script>
+        function go(page) {
+            window.location.href = page;
+        }
+
+        let navButtons = document.querySelectorAll("#Navbar button");
+        navButtons[0].onclick = function() { go("/"); }
+        navButtons[1].onclick = function() { go("/about"); }
+        navButtons[2].onclick = function() { go("/login"); }
+        navButtons[3].onclick = function() { go("/register"); }
+
+        document.getElementById("startBtn").onclick = function() {
+            go("/register");
+        }
+
+        if (localStorage.getItem("darkMode") === "true") {
+            document.body.classList.add("dark-mode");
+        }
+    </script>
+</body>
+</html>
